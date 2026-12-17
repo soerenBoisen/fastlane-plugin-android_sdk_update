@@ -16,11 +16,10 @@ module Fastlane
       end
 
       def self.get_download_tool(params)
-        case FastlaneCore::Helper.operating_system
-        when "macOS"
-          return params[:download_tool_macos]
-        when "linux"
-          return params[:download_tool_linux]
+        if FastlaneCore::Helper.mac?
+          params[:download_tool_macos]
+        elsif FastlaneCore::Helper.linux?
+          params[:download_tool_linux]
         else
           UI.user_error!("Operating system not supported: #{FastlaneCore::Helper.operating_system}")
         end
